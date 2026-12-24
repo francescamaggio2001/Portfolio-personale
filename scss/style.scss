@@ -842,6 +842,15 @@ header {
   max-width: 1280px;
 }
 
+.works-grid-top {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 1280px;
+  margin-bottom: 24px;
+}
+
 .works-column {
   display: flex;
   flex: 1;
@@ -876,24 +885,6 @@ header {
     aspect-ratio: 630 / 920;
   }
 
-  &--wide {
-    max-width: 1280px;
-    height: clamp(160px, 22vw, 280px);
-    margin-top: 24px;
-    aspect-ratio: auto;
-  }
-
-  &--interface {
-    aspect-ratio: 630 / 824;
-    // Compensa il gap fisso tra le card anche quando le colonne si restringono.
-    flex-grow: 1;
-  }
-
-  &--dark {
-    color: var(--color-burgundy);
-    background-color: var(--color-cream-hover);
-  }
-
   &:focus-visible {
     outline: 2px solid var(--color-burgundy);
     outline-offset: 4px;
@@ -921,8 +912,26 @@ header {
   justify-content: center;
   align-items: center;
   padding: 10px 16px;
+  margin: 0;
   border: 1px solid currentColor;
   border-radius: 40px;
+  font-size: inherit;
+}
+
+/* Tag con la freccia al suo interno, usati come link distinti: il resto della card non è cliccabile. */
+.work-card-tag--arrow {
+  gap: 8px;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  .card-arrow {
+    width: 16px;
+    height: 16px;
+  }
 }
 
 .card-arrow {
@@ -939,31 +948,28 @@ header {
     scale: 1.02;
   }
 
-  .work-card:hover .card-arrow {
+  .work-card:hover .work-card-footer > .card-arrow,
+  .work-card-tag--arrow:hover .card-arrow {
     transform: translate(3px, -3px);
   }
 }
 
 /* Immagini delle card: i percorsi sono relativi a style.css.
-   Ordine: prima la colonna sinistra dall'alto, poi la colonna destra. */
+   Ordine: prima i due riquadri in alto, poi la colonna sinistra dall'alto, poi la colonna destra. */
+.ux-ui-design {
+  background-image: url("assets/Projects/UXUI Design.jpg?v=3");
+}
+
+.web-design {
+  background-image: url("assets/Projects/Web Design.jpg?v=2");
+}
+
 .graphic-design {
   background-image: url("assets/Projects/Sunnee.jpg");
 }
 
 .brand-identity {
   background-image: url("assets/Projects/Nova.jpg");
-}
-
-.wireframing {
-  background-image: url("assets/Projects/Wireframing.jpg");
-}
-
-.accessibility {
-  background-image: url("assets/Projects/Accessibilità.jpg");
-}
-
-.discovery {
-  background-image: url("assets/Projects/Discovery.jpg");
 }
 
 .brand-packaging {
@@ -976,10 +982,6 @@ header {
 
 .copywriting {
   background-image: url("assets/Projects/Copywriting.jpg");
-}
-
-.user-interface {
-  background-image: url("assets/Projects/User Interface.jpg?v=8d31179e0f90");
 }
 
 .ai-agents {
@@ -1000,6 +1002,11 @@ header {
 @media (max-width: $breakpoint-mobile) {
   .works-grid {
     padding: 16px 20px 48px;
+  }
+
+  .works-grid-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
   }
 
   .works-grid-columns {
